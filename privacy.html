@@ -1,1 +1,79 @@
-
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Como o EmuCloud usa e protege dados, permissões e arquivos de save.">
+  <meta name="theme-color" content="#111d30">
+  <title>Política de privacidade | EmuCloud</title>
+  <link rel="canonical" href="https://damascenojoao3.github.io/emucloud-site/privacy.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="EmuCloud, início"><span class="brand-icon" aria-hidden="true">E</span>EmuCloud</a>
+      <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="privacy.html" aria-current="page">Privacidade</a><a href="terms.html">Termos</a></nav>
+    </div>
+  </header>
+  <main id="main">
+<section class="document wrap">
+ <div class="document-head">
+  <p class="eyebrow">EmuCloud</p>
+  <h1>Política de privacidade</h1>
+  <p class="updated">Última atualização: 20 de dezembro de 2026</p>
+  <p class="intro">Esta política descreve como a versão em desenvolvimento do EmuCloud acessa, utiliza, armazena e compartilha informações para sincronizar arquivos de save entre Windows e Android, com o Google Drive como intermediário.</p>
+ </div>
+ <nav class="toc" aria-label="Nesta página">
+   <a href="#responsavel">Responsável</a><a href="#dados">Dados utilizados</a><a href="#uso">Finalidade e acesso</a><a href="#transferencias">Compartilhamento</a><a href="#retencao">Retenção e exclusão</a><a href="#direitos">Seus direitos</a>
+ </nav>
+ <div class="article">
+  <section id="responsavel"><h2>1. Responsável e contato</h2><p>O EmuCloud é um projeto independente desenvolvido por João Pedro Lima Damasceno. Você pode contatá-lo pelo e-mail <a href="mailto:damascenojoao10@gmail.com">damascenojoao10@gmail.com</a> para dúvidas, solicitações relativas à privacidade e suporte.</p></section>
+  <section id="dados"><h2>2. Dados utilizados</h2>
+   <ul>
+    <li><strong>Conta Google:</strong> a autenticação via Google pode fornecer informações básicas de perfil. O EmuCloud usa principalmente o identificador da conta e o e-mail para vincular as configurações à conta correta e mostrar a sessão conectada.</li>
+    <li><strong>Autorização:</strong> tokens do OAuth e informações de sessão são usados para autorizar as requisições à API. No Windows, as credenciais de sessão são mantidas localmente no arquivo de token; no Android, a biblioteca de login do Google administra a sessão e fornece o token de acesso.</li>
+    <li><strong>Arquivos e metadados:</strong> conteúdo dos saves compatíveis, nomes, identificadores de arquivos e pastas, tamanhos, datas quando disponíveis, checksums e hashes de versões. O acesso local limita-se às pastas selecionadas para sincronização e aos arquivos internos do EmuCloud necessários ao funcionamento.</li>
+    <li><strong>Estado do emulador no Android:</strong> com a permissão de acesso ao uso de aplicativos, o EmuCloud consulta eventos de atividade e filtra localmente os relacionados ao melonDS, para decidir quando uma leitura ou gravação deve ser adiada. Esses eventos não são enviados ao Google Drive como parte da sincronização.</li>
+    <li><strong>Configurações e diagnóstico local:</strong> pasta escolhida, modos automáticos, histórico de versões, cache de saves, registros de execução e mensagens de erro.</li>
+   </ul>
+  </section>
+  <section id="uso"><h2>3. Finalidade e permissões do Google Drive</h2>
+   <p>Os dados são utilizados para autenticar o usuário, localizar e comparar os saves, criar ou atualizar arquivos, receber alterações, detectar conflitos e registrar o resultado da sincronização.</p>
+   <p>A aplicação solicita o escopo <code>https://www.googleapis.com/auth/drive.file</code>, que permite acessar os arquivos que o EmuCloud cria ou com os quais o usuário autoriza a interação. Não é solicitada a permissão de acesso irrestrito a todos os arquivos do Drive.</p>
+   <p>Quando autorizado, o aplicativo pode executar a sincronização em segundo plano. Ele cria e atualiza arquivos e pastas de saves no Drive, mantém cópias de versões anteriores quando aplicável e baixa arquivos para o cache local. A aplicação do conteúdo no emulador depende do modo configurado e das verificações de segurança. Arquivos incompletos criados durante uma operação que falhou podem ser removidos quando a limpeza for considerada segura.</p>
+   <p>O tratamento vinculado à conexão com o Google e às permissões do dispositivo é realizado mediante autorização do usuário. Os dados são utilizados para executar as funcionalidades solicitadas. Informações encaminhadas voluntariamente por e-mail são tratadas para responder ao suporte e às solicitações de privacidade.</p>
+   <p>O uso e eventual transferência de informações obtidas das APIs do Google devem respeitar a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de dados do usuário dos serviços de API do Google</a>, inclusive seus requisitos de uso limitado (Limited Use). O EmuCloud não usa essas informações para publicidade, venda de dados, perfilamento comercial ou concessão de crédito.</p>
+  </section>
+  <section id="transferencias"><h2>4. Compartilhamento e serviços envolvidos</h2>
+   <p>Na arquitetura atual, não existe servidor próprio do EmuCloud que receba ou armazene os saves dos usuários. Os arquivos trafegam entre o dispositivo e a API do Google Drive, na conta autorizada pelo usuário. O desenvolvedor não recebe acesso aos saves ou à conta dos usuários por padrão.</p>
+   <p>O Google é o provedor de autenticação e armazenamento; o tratamento realizado pelo próprio Google segue a <a href="https://policies.google.com/privacy?hl=pt-BR">política de privacidade do Google</a>. O site institucional é hospedado no GitHub Pages, que pode tratar dados técnicos de acesso de acordo com a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">política de privacidade do GitHub</a>. O site não contém formulários de captura, publicidade ou ferramentas próprias de rastreamento.</p>
+   <p>Se você entrar em contato por e-mail, as informações que enviar serão recebidas pelo responsável e pelo provedor de e-mail para atendimento. Não envie tokens, senhas, credenciais OAuth ou saves pessoais a menos que seja estritamente necessário e você tenha consentido de forma específica com a análise de um arquivo. A divulgação a outras partes poderá ocorrer quando legalmente exigida ou quando necessária à proteção da segurança, nos limites aplicáveis.</p>
+  </section>
+  <section id="retencao"><h2>5. Armazenamento, retenção, segurança e exclusão</h2>
+   <p>Os arquivos sincronizados e os backups do Drive permanecem na conta Google do usuário até serem removidos por ele, conforme as condições de armazenamento daquele serviço. As cópias locais, o cache, os hashes, os registros e as configurações permanecem no dispositivo até que sejam substituídos, removidos ou apagados pelos controles do sistema ou pelo usuário. Não há prazo automático geral de exclusão dessas cópias na versão atual. As mensagens de suporte são conservadas pelo período necessário ao atendimento e às obrigações aplicáveis.</p>
+   <p>O aplicativo utiliza conexões HTTPS com as APIs do Google e verificações de integridade dos arquivos. Os saves são mantidos nos formatos compatíveis com o emulador; a versão atual não oferece criptografia própria de ponta a ponta nem garante recuperação em todas as situações. Proteja o acesso aos dispositivos e à conta Google.</p>
+   <h3>Como interromper e excluir informações</h3>
+   <ul>
+    <li>Desative as opções automáticas e desconecte sua conta no EmuCloud. No computador, encerre o processo de sincronização ou desative a tarefa agendada.</li>
+    <li>Revogue o acesso ao EmuCloud em <a href="https://myaccount.google.com/connections">Conexões de terceiros da Conta Google</a>. No Windows, remova o arquivo local <code>token.json</code> com o aplicativo encerrado. Isso não apaga os saves.</li>
+    <li>Se desejar apagar a configuração e o cache, use as configurações de armazenamento do aplicativo no Android ou desinstale-o. No Windows, remova os arquivos locais de configuração, cache, versões e logs que não deseja manter.</li>
+    <li>Apague separadamente os arquivos do EmuCloud no Google Drive, inclusive os backups e a lixeira, se essa for sua intenção. Os saves e backups nas pastas locais selecionadas também devem ser removidos manualmente quando desejado. Desconectar a conta não exclui essas cópias automaticamente.</li>
+   </ul>
+   <p>Antes de excluir dados ou backups, verifique se você não precisa deles para recuperar seu progresso.</p>
+  </section>
+  <section id="direitos"><h2>6. Seus direitos e solicitações</h2><p>Você pode solicitar ao responsável informações sobre o tratamento de dados pessoais, confirmação, acesso, correção, portabilidade ou exclusão, conforme aplicável, e revogar autorizações concedidas. Entre em contato por <a href="mailto:damascenojoao10@gmail.com">damascenojoao10@gmail.com</a>. Saiba mais sobre os direitos do titular no site da <a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares">ANPD</a>.</p></section>
+  <section><h2>7. Alterações nesta política</h2><p>Esta página será atualizada conforme a evolução do projeto. Mudanças relevantes no uso dos dados obtidos do Google serão informadas antes da adoção das novas práticas e, quando necessário, será solicitada nova autorização.</p><p>Leia também os <a href="terms.html">Termos de uso</a>.</p></section>
+ </div>
+</section>
+</main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><a class="brand footer-brand" href="index.html">EmuCloud</a><p>Projeto independente de sincronização de saves.</p></div>
+      <div class="footer-links"><a href="privacy.html">Política de privacidade</a><a href="terms.html">Termos de uso</a><a href="mailto:damascenojoao10@gmail.com">Contato</a></div>
+      <p class="copyright">© 2026 EmuCloud.</p>
+    </div>
+  </footer>
+</body>
+</html>
